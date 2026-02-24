@@ -1,0 +1,4 @@
+# This file keeps the directory tracked by git.
+# Model weights (~6GB) are downloaded here at runtime.
+# The entire models/ directory is gitignored — weights are never committed.
+# See: scripts/download_model.py  or  tests/HANDOFF.txt for download instructions.

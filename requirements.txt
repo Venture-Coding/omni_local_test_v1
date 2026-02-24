@@ -1,0 +1,48 @@
+# =====================================================================
+# Qwen2.5-Omni-3B — Mac M2/M3 (MPS) Requirements
+# Python 3.11.x | Tested on Apple Silicon M3 Pro 18GB
+# =====================================================================
+
+# --- PyTorch (Apple Silicon MPS build) ---
+# NOTE: Must use the Apple-specific index for MPS support
+torch==2.4.1
+torchaudio==2.4.1
+torchvision==0.19.1
+
+# --- HuggingFace Transformers Stack ---
+# 4.51.x is minimum for Qwen2.5-Omni model class support
+transformers==4.51.3
+accelerate==0.34.2
+tokenizers==0.21.1
+safetensors==0.4.5
+huggingface_hub>=0.30.0        # library only, NOT the Hub service — for local file ops
+
+# --- Qwen Omni Audio Utilities (from QwenLM GitHub) ---
+# Installed directly from source below in setup.sh
+# qwen-omni-utils
+
+# --- Audio Processing ---
+soundfile==0.12.1
+librosa==0.10.2
+numpy>=1.26.0,<2.0.0          # numpy 2.x breaks librosa/soundfile
+scipy==1.13.1
+audioread==3.0.1               # librosa backend for non-WAV formats
+
+# --- Tokenizer deps ---
+tiktoken==0.7.0
+
+# --- Image handling (required even for audio-only pipelines) ---
+Pillow==10.4.0
+
+# --- Utilities ---
+requests==2.32.3
+tqdm==4.66.5
+packaging==24.1
+filelock==3.15.4
+pyyaml==6.0.2
+
+# --- ModelScope SDK (for downloading weights) ---
+modelscope==1.20.1
+
+# --- Optional: real-time mic input (for later) ---
+pyaudio==0.2.14
